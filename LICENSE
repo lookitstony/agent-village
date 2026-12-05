@@ -24,13 +24,18 @@ part of that license:
    notices' terms: its recipients may use and change it under this permission
    and permission 1.
 
+4. Directories. Anthropic, and any other plugin directory or marketplace the
+   licensor submits the software to, may host, copy, display and distribute the
+   software, unchanged, to its users, for them to use under these terms.
+
 No selling. You may not sell, rent, license for a fee, or otherwise charge for
 the software, any changes or new works based on it, any dimension made for it,
 or access to or hosting of any of them, and you may not include or offer any of
 them in a product or service you charge for. (Using the software at work,
-including on paid work, is fine.) Nothing in these terms lets you sublicense or
+including on paid work, is fine, and so is a directory's distributing it under
+permission 4.) Nothing in these terms lets you sublicense or
 rebrand the software, or remove these notices. The No Other Rights, Patent
-Defense, Violations and No Liability terms below apply to all three
+Defense, Violations and No Liability terms below apply to all four
 permissions. Contributions are covered by CONTRIBUTING.md.
 
 -------------------------------------------------------------------------------

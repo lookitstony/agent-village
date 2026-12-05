@@ -22,7 +22,7 @@ import type { Chat, Say } from './say'
 import { HIDDEN_MS, INTRO_MS, PORTAL_MS, portalSvg } from './portal'
 import { MAP_H, MAP_W, rtsOverlay } from './rts'
 import { dimensions, loadArt, loadDimensions, ownFolder, problemLines, soundOf } from './dimensions'
-import { due, latestOf, RELEASES, updateOf, type Checked } from './update'
+import { due, latestOf, LATEST, updateOf, type Checked } from './update'
 import { buildOf, dimFile, dimJs, dimsJs, launchPlan, PAGE_FILES, pinArgv, stateJs, WINDOW_DIMS, WINDOW_STATE, windowHouses, writerStep } from './window'
 import type { Writer } from './window'
 
@@ -516,7 +516,7 @@ let handedOff = false
 let myVersion: string | undefined
 let newRelease: { version: string; url: string } | undefined
 
-/** Once a day, whichever session comes first asks GitHub for the latest release; every session reads the answer. */
+/** Once a day, whichever session comes first asks the mod's site for the latest version; every session reads the answer. */
 async function checkUpdate($: EngineInterface) {
   if (!(await readSettings($)).updates) {
     newRelease = undefined
@@ -528,7 +528,7 @@ async function checkUpdate($: EngineInterface) {
   if (due(last, now)) {
     // Kept before the answer, so sessions starting together ask once; a failed check waits a day too.
     await $.store.set('updateCheck', { ...last, at: now })
-    const r = await $.http.fetch(RELEASES, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'agent-dimensions' } }).catch(() => undefined)
+    const r = await $.http.fetch(LATEST, { headers: { accept: 'application/json' } }).catch(() => undefined)
     const found = r?.ok ? latestOf(r.text) : undefined
     if (found) {
       last = { at: now, ...found }
@@ -1064,7 +1064,7 @@ export const register: Register = on => {
       await $.store.set('updates', name !== 'off')
       await checkUpdate($).catch(() => undefined)
       $.ui.invalidate('ui.render')
-      return { text: name !== 'off' ? `Update check on: once a day the mod asks GitHub for the latest release.${newRelease ? ` ${newRelease.version} is out: claude plugin update agent-dimensions` : ''}` : 'Update check off: the mod makes no network requests.' }
+      return { text: name !== 'off' ? `Update check on: once a day the mod asks agentdimensions.com for the latest version.${newRelease ? ` ${newRelease.version} is out: claude plugin update agent-dimensions` : ''}` : 'Update check off: the mod makes no network requests.' }
     }
     if (word === 'intro') {
       await $.store.set('intro', name !== 'off')

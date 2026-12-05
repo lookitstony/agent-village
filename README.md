@@ -260,7 +260,7 @@ Under the cards are three tabs, one open at a time: **⚙ Settings** (dimension,
 | `/portal dimensions` | List the dimensions |
 | `/portal <name>` | Step through to a dimension, e.g. `/portal neon` |
 | `/portal key on\|off` | Show or hide the key |
-| `/portal updates on\|off` | Once a day, ask GitHub whether a newer version is out, and say so on the map (on by default), or never |
+| `/portal updates on\|off` | Once a day, ask agentdimensions.com whether a newer version is out, and say so on the map (on by default), or never |
 | `/portal intro on\|off` | Portals when the map opens, when you switch dimensions, and when agents arrive and leave (desktop), or none |
 | `/portal cards full\|medium\|basic` | Full sheets, medium cards, or basic ones |
 | `/portal sound all\|minimal\|off` | Every sound, only the ones that need you (waiting, done), or none |
@@ -273,7 +273,7 @@ Under the cards are three tabs, one open at a time: **⚙ Settings** (dimension,
 
 ## Privacy
 
-The mod collects no analytics. Its one network request: once a day it asks GitHub for the latest release of Agent Dimensions (`api.github.com`), to tell you when there's an update. Nothing about you or your sessions is sent; GitHub sees the request like any other. `/portal updates off`, or **⬆ Update check** in Settings, stops it.
+The mod collects no analytics. Its one network request: once a day it asks this project's site for the latest version (`https://agentdimensions.com/latest.json`), to tell you when there's an update. Nothing about you or your sessions is sent. Full policy: [agentdimensions.com/privacy](https://agentdimensions.com/privacy/). `/portal updates off`, or **⬆ Update check** in Settings, stops it.
 
 <details>
 <summary><b>What it does on your computer</b></summary>

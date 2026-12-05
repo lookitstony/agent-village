@@ -1,12 +1,13 @@
 import { expect, test } from 'claude-code/testing'
-import { DAY_MS, due, latestOf, newer, RELEASES, updateOf } from './update'
+import { DAY_MS, due, latestOf, LATEST, newer, updateOf } from './update'
 import { listed, served } from './dimension-fixture'
 
 test('a release tag names its version; anything else names none', () => {
   expect(latestOf(JSON.stringify({ tag_name: 'agent-dimensions--v1.3.0', html_url: 'https://github.com/Piped-Creations/agent-dimensions/releases/tag/agent-dimensions--v1.3.0' })))
     .toEqual({ latest: '1.3.0', url: 'https://github.com/Piped-Creations/agent-dimensions/releases/tag/agent-dimensions--v1.3.0' })
-  // A link anywhere but GitHub is not shown.
-  expect(latestOf(JSON.stringify({ tag_name: 'v2.0.0', html_url: 'https://example.com/x' }))).toEqual({ latest: '2.0.0', url: undefined })
+  expect(latestOf(JSON.stringify({ version: '1.3.0', url: 'https://github.com/Piped-Creations/agent-dimensions/releases/tag/agent-dimensions--v1.3.0' }))?.latest).toBe('1.3.0')
+  // A link anywhere else is not shown.
+  expect(latestOf(JSON.stringify({ version: '2.0.0', url: 'https://example.com/x' }))).toEqual({ latest: '2.0.0', url: undefined })
   expect(latestOf('not json')).toBeUndefined()
   expect(latestOf(JSON.stringify({ tag_name: 'nightly' }))).toBeUndefined()
 })
@@ -49,12 +50,12 @@ function desk(on: Parameters<Extract<Parameters<typeof test>[1], (...args: never
   return { fetched, store }
 }
 
-test('/portal updates on asks GitHub and tells of a newer release; off asks nothing', async ($, on) => {
+test('/portal updates on asks the site and tells of a newer release; off asks nothing', async ($, on) => {
   const { fetched, store } = desk(on, JSON.stringify({ tag_name: 'agent-dimensions--v1.3.0', html_url: 'https://github.com/Piped-Creations/agent-dimensions/releases/tag/agent-dimensions--v1.3.0' }))
   await $.session.start({ cwd: '/demo', source: 'startup' } as never)
   const said = async (args: string) => ((await $.command.run({ command: 'portal', args } as never)) as { text?: string }).text ?? ''
   expect(await said('updates on')).toContain('1.3.0 is out: claude plugin update agent-dimensions')
-  expect(fetched.filter(u => u === RELEASES).length).toBe(1)
+  expect(fetched.filter(u => u === LATEST).length).toBe(1)
   expect(store.get('updateCheck')).toMatchObject({ latest: '1.3.0' })
   expect(await said('updates off')).toBe('Update check off: the mod makes no network requests.')
   store.delete('updateCheck')
